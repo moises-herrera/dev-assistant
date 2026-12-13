@@ -83,7 +83,7 @@ export class DevAssistantAgent {
             content: streamedText || finalText,
           });
 
-          console.log('\nRespuesta final recibida:\n');
+          console.log('\nRespuesta final recibida\n');
 
           return {
             text: streamedText || finalText,
@@ -97,7 +97,7 @@ export class DevAssistantAgent {
             content: finalText,
           });
 
-          console.log('\nRespuesta final recibida:\n');
+          console.log('\nRespuesta final recibida\n');
 
           return {
             text: finalText,

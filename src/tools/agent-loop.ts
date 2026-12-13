@@ -40,7 +40,7 @@ export async function runWithTools(
         .map((block) => block.text)
         .join('\n');
 
-      console.log('\nRespuesta final recibida:\n');
+      console.log('\nRespuesta final recibida\n');
       return finalText;
     }
 
