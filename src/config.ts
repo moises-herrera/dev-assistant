@@ -28,8 +28,8 @@ export const appConfig: AppConfig = {
   provider: validateProvider(getRequiredEnvVar('MODEL_PROVIDER', 'anthropic')),
   anthropicApiKey: getRequiredEnvVar('ANTHROPIC_API_KEY', ''),
   openaiApiKey: getRequiredEnvVar('OPENAI_API_KEY', ''),
-  anthropicModel: getRequiredEnvVar('ANTHROPIC_MODEL', 'claude-sonnet-4-6'),
-  openaiModel: getRequiredEnvVar('OPENAI_MODEL', 'gpt-4o-mini'),
+  anthropicModel: getRequiredEnvVar('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
+  openaiModel: getRequiredEnvVar('OPENAI_MODEL', 'gpt-6-luna'),
   openaiEmbeddingModel: getRequiredEnvVar(
     'OPENAI_EMBEDDING_MODEL',
     'text-embedding-3-small'

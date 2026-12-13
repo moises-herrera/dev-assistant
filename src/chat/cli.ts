@@ -7,6 +7,7 @@ import { resetStore } from '../rag/retriever.js';
 import { DevAssistantAgent } from '../agent/agent.js';
 import { ALL_TOOL_DEFINITIONS } from '../agent/tool-registry.js';
 import { checkGuardrails, createRateLimiter } from '../security/guardrails.js';
+import { calculateCost } from '../utils/cost-calculator.js';
 
 async function ingestDocs(docsPath: string): Promise<void> {
   console.log(`\nIniciando ingestión desde: ${docsPath}`);
@@ -72,10 +73,19 @@ export async function startCli(): Promise<void> {
       if (userInput === '/stats') {
         const { turns, inputTokens, outputTokens, toolCallsLastTurn } =
           devAssistantAgent.getStats();
+        const sessionCost = calculateCost({
+          inputTokens,
+          outputTokens,
+          model: appConfig.anthropicModel,
+        });
+
         console.log(`\n📊 Estadísticas de la conversación:`);
         console.log(`   • Turnos: ${turns}`);
         console.log(`   • Tokens de entrada acumulados: ${inputTokens}`);
         console.log(`   • Tokens de salida acumulados: ${outputTokens}`);
+        console.log(
+          `   • Costo estimado de sesión: ${sessionCost.formattedCost}`
+        );
         console.log(`   • Tool calls en el último turno: ${toolCallsLastTurn}`);
         promptUser();
         return;
@@ -84,12 +94,18 @@ export async function startCli(): Promise<void> {
       if (userInput === '/exit' || userInput === '/salir') {
         const { turns, inputTokens, outputTokens } =
           devAssistantAgent.getStats();
+        const sessionCost = calculateCost({
+          inputTokens,
+          outputTokens,
+          model: appConfig.anthropicModel,
+        });
 
         console.log(`\nCerrando DevAssistant...`);
         console.log(
-          `Resumen: ${turns} turnos ` +
-            `${inputTokens} tokens de entrada ` +
-            `${outputTokens} tokens de salida.`
+          `Resumen: ${turns} turnos` +
+            `\n${inputTokens} tokens de entrada` +
+            `\n${outputTokens} tokens de salida.` +
+            `\n${sessionCost.formattedCost} costo estimado de la sesión.`
         );
         rl.close();
         return;
