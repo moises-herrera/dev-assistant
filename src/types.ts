@@ -11,7 +11,7 @@ export interface ToolDefinition {
   input_schema: {
     type: 'object';
     properties: Record<string, unknown>;
-    required?: string[]; 
+    required?: string[];
   };
 }
 
@@ -61,4 +61,16 @@ export interface AgentResponse {
   toolsUsed: string[];
   inputTokens: number;
   outputTokens: number;
+}
+
+export interface SearchDocsParams {
+  query: string;
+  top_k?: number;
+}
+
+export interface CreateIssueParams {
+  title: string;
+  description: string;
+  labels?: string[];
+  priority?: 'low' | 'medium' | 'high';
 }
