@@ -2,8 +2,7 @@
 .env
 
 # Base de datos de vectores (se genera con npm run ingest)
-data/vectors.db
-data/*.db
+data
 
 # Dependencias de Node
 node_modules/
